@@ -4,13 +4,14 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from .domain_transfer_status_change_event_name import DomainTransferStatusChangeEventName
 from .transfer_status import TransferStatus
+from .webhook_base_payload import WebhookBasePayload
 
 
-class DomainTransferStatusChange(UniversalBaseModel):
+class DomainTransferStatusChange(WebhookBasePayload):
     """
     Payload sent when a domain transfer IN to name.com is processing. This schema represents transfer-in events where name.com is the gaining registrar.
     """

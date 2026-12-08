@@ -5,12 +5,13 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from .domain_expiration_event_name import DomainExpirationEventName
+from .webhook_base_payload import WebhookBasePayload
 
 
-class DomainExpiration(UniversalBaseModel):
+class DomainExpiration(WebhookBasePayload):
     """
     Payload sent when a domain in the subscribing account expires and the grace period starts. This event is informational; it is separate from lock, removal, and transfer-out events.
     """

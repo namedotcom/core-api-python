@@ -4,14 +4,15 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from .domain_lock_status_change_action import DomainLockStatusChangeAction
 from .domain_lock_status_change_event_name import DomainLockStatusChangeEventName
 from .domain_lock_status_change_lock_type import DomainLockStatusChangeLockType
+from .webhook_base_payload import WebhookBasePayload
 
 
-class DomainLockStatusChange(UniversalBaseModel):
+class DomainLockStatusChange(WebhookBasePayload):
     event_name: typing_extensions.Annotated[
         DomainLockStatusChangeEventName, FieldMetadata(alias="eventName"), pydantic.Field(alias="eventName")
     ]

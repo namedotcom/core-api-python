@@ -5,12 +5,13 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from .domain_registry_rejection_event_name import DomainRegistryRejectionEventName
+from .webhook_base_payload import WebhookBasePayload
 
 
-class DomainRegistryRejection(UniversalBaseModel):
+class DomainRegistryRejection(WebhookBasePayload):
     """
     Payload sent when a domain create request fails after asynchronous registry processing. Most domain creates succeed immediately; this event covers the case where the registry initially accepts processing but later rejects or fails the registration.
     """

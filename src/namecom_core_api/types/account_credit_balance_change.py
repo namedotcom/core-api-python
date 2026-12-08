@@ -4,12 +4,13 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from .account_credit_balance_change_event_name import AccountCreditBalanceChangeEventName
+from .webhook_base_payload import WebhookBasePayload
 
 
-class AccountCreditBalanceChange(UniversalBaseModel):
+class AccountCreditBalanceChange(WebhookBasePayload):
     event_name: typing_extensions.Annotated[
         typing.Optional[AccountCreditBalanceChangeEventName],
         FieldMetadata(alias="eventName"),

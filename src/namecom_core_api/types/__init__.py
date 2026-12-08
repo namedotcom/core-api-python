@@ -33,11 +33,9 @@ if typing.TYPE_CHECKING:
         ContactVerificationStatusChangeVerification_Unverified,
         ContactVerificationStatusChangeVerification_Verified,
     )
-    from .contact_verification_status_change_verification_unverified import (
-        ContactVerificationStatusChangeVerificationUnverified,
-    )
-    from .contact_verification_status_change_verification_verified import (
-        ContactVerificationStatusChangeVerificationVerified,
+    from .contact_verification_status_change_verification_one_of import ContactVerificationStatusChangeVerificationOneOf
+    from .contact_verification_status_change_verification_one_of1 import (
+        ContactVerificationStatusChangeVerificationOneOf1,
     )
     from .contacts import Contacts
     from .contacts_request import ContactsRequest
@@ -161,6 +159,7 @@ if typing.TYPE_CHECKING:
     from .url_forwarding_update_type import UrlForwardingUpdateType
     from .vanity_nameserver import VanityNameserver
     from .vanity_nameserver_response import VanityNameserverResponse
+    from .webhook_base_payload import WebhookBasePayload
     from .zone_check_response import ZoneCheckResponse
     from .zone_check_result import ZoneCheckResult
 _dynamic_imports: typing.Dict[str, str] = {
@@ -187,8 +186,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ContactVerificationStatusChange": ".contact_verification_status_change",
     "ContactVerificationStatusChangeEventName": ".contact_verification_status_change_event_name",
     "ContactVerificationStatusChangeVerification": ".contact_verification_status_change_verification",
-    "ContactVerificationStatusChangeVerificationUnverified": ".contact_verification_status_change_verification_unverified",
-    "ContactVerificationStatusChangeVerificationVerified": ".contact_verification_status_change_verification_verified",
+    "ContactVerificationStatusChangeVerificationOneOf": ".contact_verification_status_change_verification_one_of",
+    "ContactVerificationStatusChangeVerificationOneOf1": ".contact_verification_status_change_verification_one_of1",
     "ContactVerificationStatusChangeVerification_Unverified": ".contact_verification_status_change_verification",
     "ContactVerificationStatusChangeVerification_Verified": ".contact_verification_status_change_verification",
     "Contacts": ".contacts",
@@ -313,6 +312,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UrlForwardingUpdateType": ".url_forwarding_update_type",
     "VanityNameserver": ".vanity_nameserver",
     "VanityNameserverResponse": ".vanity_nameserver_response",
+    "WebhookBasePayload": ".webhook_base_payload",
     "ZoneCheckResponse": ".zone_check_response",
     "ZoneCheckResult": ".zone_check_result",
 }
@@ -363,8 +363,8 @@ __all__ = [
     "ContactVerificationStatusChange",
     "ContactVerificationStatusChangeEventName",
     "ContactVerificationStatusChangeVerification",
-    "ContactVerificationStatusChangeVerificationUnverified",
-    "ContactVerificationStatusChangeVerificationVerified",
+    "ContactVerificationStatusChangeVerificationOneOf",
+    "ContactVerificationStatusChangeVerificationOneOf1",
     "ContactVerificationStatusChangeVerification_Unverified",
     "ContactVerificationStatusChangeVerification_Verified",
     "Contacts",
@@ -489,6 +489,7 @@ __all__ = [
     "UrlForwardingUpdateType",
     "VanityNameserver",
     "VanityNameserverResponse",
+    "WebhookBasePayload",
     "ZoneCheckResponse",
     "ZoneCheckResult",
 ]

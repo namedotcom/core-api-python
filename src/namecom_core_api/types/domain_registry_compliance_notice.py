@@ -5,13 +5,14 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from .domain_registry_compliance_notice_event_name import DomainRegistryComplianceNoticeEventName
 from .domain_registry_compliance_notice_policy import DomainRegistryComplianceNoticePolicy
+from .webhook_base_payload import WebhookBasePayload
 
 
-class DomainRegistryComplianceNotice(UniversalBaseModel):
+class DomainRegistryComplianceNotice(WebhookBasePayload):
     """
     Payload sent when a registry reports that a domain must remediate a policy compliance issue before a deadline. By default, name.com emails the registrant; subscribing replaces that email so you can notify the end user from these fields. If you have signed an addendum to assume all email responsibility, name.com does not send the email and this webhook is the only delivery path. Whitelabeled branding is applied to the email when your account has it configured.
     """

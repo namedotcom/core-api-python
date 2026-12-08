@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 
 
-class ContactVerificationStatusChangeVerificationUnverified(UniversalBaseModel):
+class ContactVerificationStatusChangeVerificationOneOf1(UniversalBaseModel):
     verify_by: typing_extensions.Annotated[
         dt.datetime,
         FieldMetadata(alias="verifyBy"),

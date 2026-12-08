@@ -4,13 +4,14 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from .domain_transfer_out_status_change_event_name import DomainTransferOutStatusChangeEventName
 from .domain_transfer_out_status_change_status import DomainTransferOutStatusChangeStatus
+from .webhook_base_payload import WebhookBasePayload
 
 
-class DomainTransferOutStatusChange(UniversalBaseModel):
+class DomainTransferOutStatusChange(WebhookBasePayload):
     """
     Payload for `domain.transfer_out.status_change`. `completed` means the domain left name.com. `canceled` means the outbound transfer is no longer pending at the registry.
     """

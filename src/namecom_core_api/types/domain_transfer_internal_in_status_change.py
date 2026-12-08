@@ -5,14 +5,15 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from .domain_response_payload import DomainResponsePayload
 from .domain_transfer_internal_in_status_change_event_name import DomainTransferInternalInStatusChangeEventName
 from .domain_transfer_internal_in_status_change_status import DomainTransferInternalInStatusChangeStatus
+from .webhook_base_payload import WebhookBasePayload
 
 
-class DomainTransferInternalInStatusChange(UniversalBaseModel):
+class DomainTransferInternalInStatusChange(WebhookBasePayload):
     """
     Payload sent when a domain transfers IN to the webhook subscribers account from another name.com account.
     """

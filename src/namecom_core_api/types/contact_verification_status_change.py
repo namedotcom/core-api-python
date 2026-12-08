@@ -4,13 +4,14 @@ import typing
 
 import pydantic
 import typing_extensions
-from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from .contact_verification_status_change_event_name import ContactVerificationStatusChangeEventName
 from .contact_verification_status_change_verification import ContactVerificationStatusChangeVerification
+from .webhook_base_payload import WebhookBasePayload
 
 
-class ContactVerificationStatusChange(UniversalBaseModel):
+class ContactVerificationStatusChange(WebhookBasePayload):
     event_name: typing_extensions.Annotated[
         ContactVerificationStatusChangeEventName, FieldMetadata(alias="eventName"), pydantic.Field(alias="eventName")
     ]
